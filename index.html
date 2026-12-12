@@ -1,257 +1,228 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PriorFlat: VLMs Follow the Image</title>
-  <meta name="description" content="Vision-language models often answer from memory and not from the image. We find the layers where the memorized answer enters the model and train them on text alone.">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231baf7a'/%3E%3Crect x='7' y='9' width='3' height='14' rx='1' fill='white'/%3E%3Crect x='12' y='9' width='3' height='14' rx='1' fill='white'/%3E%3Crect x='17' y='9' width='3' height='14' rx='1' fill='white'/%3E%3Crect x='22' y='9' width='3' height='14' rx='1' fill='white'/%3E%3C/svg%3E">
-  <script>
-    // apply a saved theme before the page paints
-    try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PriorFlat · Mitigating Memorized Prior via Knowledge Retrieval Suppression in Vision-Language Models</title>
+<meta name="description" content="Vision-language models often give a memorized answer that the image contradicts. We locate the layers where this answer enters the model and train only these layers on 160 text facts.">
+<meta property="og:title" content="PriorFlat · Mitigating Memorized Prior via Knowledge Retrieval Suppression in Vision-Language Models">
+<meta property="og:description" content="Vision-language models often give a memorized answer that the image contradicts. We locate the layers where this answer enters the model and train only these layers on 160 text facts.">
+<meta property="og:type" content="website">
+<!-- EDIT (optional): the image that Slack, X and LinkedIn show with a link to the page. Give the full URL of an image of about 1200 x 630 px. -->
+<!-- <meta property="og:image" content="https://YOUR-USER.github.io/YOUR-REPO/assets/img/preview.png"> -->
+<!-- <meta name="twitter:card" content="summary_large_image"> -->
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<!-- Theme: keep as is -->
+<link rel="stylesheet" href="theme/theme.css">
+<script defer src="theme/theme.js"></script>
+
+<!-- Page styles: section spacing as on the MapNLA page, and the demos and charts of this page -->
+<link rel="stylesheet" href="assets/css/priorflat.css">
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wide">
-    <a class="brand" href="#top">PriorFlat</a>
-    <nav>
-      <a href="#video">Video</a>
-      <a href="#problem">Problem</a>
-      <a href="#explore">KR region demo</a>
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
-      <a href="#try">Before / after</a>
-      <a href="#cite">Cite</a>
-    </nav>
-    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch light or dark theme">◐</button>
-  </div>
-</div>
-
-<header class="hero wrap" id="top">
-  <h1>Vision-Language Models Learn to Follow the Image from <em>Text Alone</em></h1>
-  <!-- TODO: replace with the author list and affiliations after the review period -->
-  <div class="authors">Anonymous authors</div>
-  <div class="venue">Under review</div>
-  <div class="links">
-    <!-- TODO: set the four href values -->
-    <a href="#" data-todo="paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Paper</a>
-    <a href="#" data-todo="supplementary" class="secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>Supplementary</a>
-    <a href="#" data-todo="code" class="secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>Code</a>
-    <a href="#video" class="secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9z"/></svg>Video</a>
-    <a href="#explore" class="secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Interactive demo</a>
-  </div>
+<!-- Masthead: keep as is -->
+<div class="stripe"></div>
+<header class="masthead">
+  <a class="brand" href="https://chirag-agarwall.github.io/">
+    <img src="theme/aikyam-logo.jpg" alt="">
+    <span><b>Aikyam Lab</b><small>ऐक्यम् — Oneness · University of Virginia</small></span>
+  </a>
 </header>
 
-<section class="wrap" id="video" style="padding-top:8px">
-  <div class="video-box">
-    <video controls preload="metadata" poster="video/poster.jpg" playsinline>
-      <source src="video/priorflat_intro.mp4" type="video/mp4">
-    </video>
-  </div>
-  <p class="caption">The video shows the problem, the knowledge retrieval region, PriorFlat, and the results in under four minutes.</p>
-
-  <div class="tldr">
-    <p><b>Summary.</b> Vision-language models (VLMs) often answer from memory and not from the image.
-      Shown a peacock with three legs, Qwen3-VL-8B still answers <span class="mono">{2}</span>.</p>
-    <p>We find the band of language-model layers where the memorized answer comes in. We call it the
-      <b>knowledge retrieval (KR) region</b>. We then train a small adapter, <b>PriorFlat</b>, on these layers only.
-      The training data is <b>160 written facts and no images</b>.</p>
-    <p>After this training, three VLMs follow the image more often. Accuracy on edited images rises in
-      <b>all 15</b> model–test set pairs, by up to 26.96 points.</p>
-  </div>
-</section>
-
-<section class="wrap" id="problem">
-  <div class="kicker">1 · The problem</div>
-  <h2>The model answers from memory</h2>
-  <p>We ask the same question about two images: <i>“How many legs does this animal have?”</i></p>
-  <div class="pair">
-    <figure class="card">
-      <img src="images/explore_peacock_prompt1.jpg" alt="Original photo of a peacock with two legs" loading="lazy">
-      <figcaption><b>Original image.</b> Two legs.<br>
-        Qwen3-VL-8B: <span class="answer-chip ok">{2} ✓</span></figcaption>
+<main>
+  <section class="hero">
+    <h1>Mitigating Memorized Prior via Knowledge Retrieval Suppression in Vision-Language Models</h1>
+    <p class="deck">Vision-language models (VLMs) often give a memorized answer that the image contradicts. We locate the layers where this answer enters the model, which we call the knowledge retrieval (KR) region. We then train only these layers, on 160 text facts and no images. The trained adapter, PriorFlat, raises accuracy on counterfactual images for all 15 pairs of three VLMs and five test sets, by up to 26.96%.</p>
+    <!-- EDIT: the author names, each with a link to the author's page -->
+    <p class="byline">First Author · Second Author · Last Author · <a href="https://chirag-agarwall.github.io/">Aikyam Lab</a>, University of Virginia</p>
+    <!-- EDIT: give each item a link when it exists. An item without a link stays plain text. -->
+    <p class="links">Paper · arXiv · Supplementary · Code</p>
+    <figure class="wide" id="video">
+      <video controls playsinline preload="metadata" poster="assets/video/poster.jpg" src="assets/video/priorflat_intro.mp4"></video>
+      <figcaption><b>Video (3:50).</b> The problem, the KR region, PriorFlat and the results.</figcaption>
     </figure>
-    <figure class="card">
-      <img src="images/explore_animal_077_peacock_notitle_Q1_px1152.jpg" alt="Edited photo of a peacock with three legs" loading="lazy">
-      <figcaption><b>Edited image.</b> Three legs.<br>
-        Qwen3-VL-8B: <span class="answer-chip bad">{2} ✗</span> <span class="muted small">the count it remembers for a peacock</span></figcaption>
+  </section>
+
+  <section>
+    <h2 id="introduction">Introduction</h2>
+    <p>We show Qwen3-VL-8B two photos of a peacock and ask how many legs the animal has. The prior-consistent photo shows two legs, and the model answers {2}. The counterfactual photo is edited to show three legs, and the model again answers {2}.</p>
+    <figure class="wide">
+      <div class="cols pair">
+        <figure>
+          <img src="assets/img/explore_peacock_prompt1.jpg" alt="Prior-consistent photo of a peacock with two legs">
+          <figcaption><b>Prior-consistent image:</b> two legs. Qwen3-VL-8B answers <span class="ans-chip ok">{2} ✓</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/explore_animal_077_peacock_notitle_Q1_px1152.jpg" alt="Counterfactual photo of a peacock edited to have three legs">
+          <figcaption><b>Counterfactual image:</b> three legs. Qwen3-VL-8B answers <span class="ans-chip bad">{2} ✗</span></figcaption>
+        </figure>
+      </div>
+      <figcaption><b>The model gives the memorized count on both images.</b> Question: “How many legs does this animal have?”</figcaption>
     </figure>
-  </div>
-  <p>The model gives the remembered count, not the count in the image. We call this a <b>prior-driven answer</b>.
-    Most earlier methods treat it as a vision problem. They change the image input, or they move attention toward
-    the image tokens. On our five test sets, five such methods change accuracy by at most 2.23 points.</p>
-  <p>Earlier work found that the image features still hold the correct detail. So we look inside the language model.</p>
-</section>
+    <p>The second answer comes from the model's memorized prior, that a peacock has two legs, and not from the image. Existing methods mostly act on the visual side: they change the visual input or move attention toward the image tokens. On our five test sets and three VLMs, five such methods change accuracy by at most 2.23%.</p>
+    <p>We look inside the language model instead and ask two questions. Where does the memorized answer enter the model? Does training only those layers make the model follow the image? Our key findings are:</p>
+    <ol class="findings">
+      <li>The memorized answer enters in a band of middle layers, the <a href="#kr">KR region</a>: layers 9–20 of Qwen3-VL-8B, 9–19 of InternVL3.5-8B and 10–12 of Gemma-3-12B.</li>
+      <li>A LoRA adapter on the KR region, trained on 160 text facts, raises accuracy on counterfactual images in 15 of 15 pairs of model and test set. It lowers the bias rate in 12 of 12 pairs (<a href="#results">Results</a>).</li>
+      <li>The facts cover only shape and material. The bias rate also falls on color, size and counting questions for all three VLMs.</li>
+      <li>On MMMU, RealWorldQA and InfoVQA, PriorFlat changes the scores by −0.55% to +2.35%. On prior-consistent images, it lowers accuracy by 2.33% on average (<a href="#limitations">Limitations</a>).</li>
+    </ol>
+  </section>
 
-<section class="wide" id="explore">
-  <div class="wrap" style="padding:0">
-    <div class="kicker">2 · Interactive demo</div>
-    <h2>Where does the remembered answer come in?</h2>
-    <p>We block the attention from the text to the image after a layer ℓ. Layers 0 to ℓ can read the image. Later layers
-      cannot. With no image access, the model answers from the question alone. We give access back one layer at a
-      time and record the answer for each ℓ.</p>
-    <p class="muted small"><b>How to use:</b> select an image and a model. Move the pointer over the layer strip, or use the
-      slider or the arrow keys. For the birds, select <i>Edited</i> to see the three-legged version.</p>
-  </div>
+  <section>
+    <h2 id="kr" data-toc="KR region">Finding the knowledge retrieval region</h2>
+    <p>We use layer-wise attention knockout to control how many language-model layers can read the image. For a cut at layer ℓ, layers 0 to ℓ run normally. In every later layer, we block the attention from the text tokens to the image tokens. At ℓ = −1, no layer reads the image, and the model gives the <i>non-vision answer</i>, the answer from the text prompt alone.</p>
+    <aside class="note">The block applies to all attention heads. Text-to-text attention stays on, so image information that reaches the text tokens before the cut can still change the answer.</aside>
+    <p>The demo shows the answer for each cut on the prior-consistent peacock image. Move the pointer over the layer strip, or use the slider or the arrow keys. Select a model with the tabs, or click its curve below the strip.</p>
 
-  <div class="card explorer" id="explorer">
-    <div class="controls">
-      <div><span class="ctl-label">Image</span><div class="thumbs" id="ex-thumbs"></div></div>
-      <div><span class="ctl-label">Version</span><div class="seg" id="ex-view"></div></div>
-      <div><span class="ctl-label">Model</span><div class="seg" id="ex-model"></div></div>
-    </div>
-    <div class="ex-grid">
-      <div class="ex-image">
-        <img id="ex-img" alt="">
-        <div class="ex-q" id="ex-q"></div>
+    <figure class="wide explorer" id="explorer">
+      <div class="ex-body">
+        <div class="ex-image">
+          <img id="ex-img" alt="Prior-consistent photo of a peacock with two legs">
+          <p class="ex-q" id="ex-q"></p>
+        </div>
+        <div class="ex-main">
+          <div class="seg" id="ex-model" role="group" aria-label="Model"></div>
+          <div class="readout" id="ex-readout" aria-live="polite"></div>
+          <div class="strip" id="ex-strip"></div>
+          <input type="range" class="layer-range" id="ex-range" aria-label="Image access through layer">
+          <div class="legend" id="ex-legend"></div>
+          <p class="ex-summary" id="ex-summary"></p>
+        </div>
       </div>
-      <div>
-        <div class="readout" id="ex-readout"></div>
-        <div class="strip-wrap" id="ex-strip"></div>
-        <input type="range" class="layer-range" id="ex-range" aria-label="Image access through layer">
-        <div class="legend" id="ex-legend"></div>
-        <div class="note" id="ex-summary"></div>
+      <div class="panels" id="ex-panels"></div>
+      <div class="legend panel-legend">
+        <span><i class="line" style="background:var(--c-noimg)"></i>non-vision answer</span>
+        <span><i class="line" style="background:var(--c-true)"></i>true answer, also the memorized answer</span>
+        <span><i style="background:var(--kr-fill);box-shadow:inset 0 0 0 1px var(--kr-line)"></i>KR region</span>
+        <span><i style="background:var(--excluded);box-shadow:inset 0 0 0 1px var(--hair)"></i>layers the rule does not search</span>
       </div>
+      <figcaption><b>The answer changes from the non-vision answer to the memorized answer once enough layers read the image.</b> Top: the answer of the selected model for each cut on the peacock image. Bottom: the share of answers that equal the non-vision answer or the true answer, over the prior-consistent VLMBias images whose non-vision answer is wrong (72, 88 and 155 images for the three models).</figcaption>
+    </figure>
+
+    <p>The KR region covers the change from one curve to the other. Let <span class="tex" data-tex="g(\ell)"></span> and <span class="tex" data-tex="t(\ell)"></span> be the shares of answers that equal the true answer and the non-vision answer, and let <span class="tex" data-tex="\Delta f(\ell) = f(\ell) - f(\ell-1)"></span>. The region ends at the last layer <span class="tex" data-tex="e"></span> where <span class="tex" data-tex="g"></span> reaches <span class="tex" data-tex="t"></span>. It starts at the layer <span class="tex" data-tex="b"></span> with the largest move from the non-vision answer toward the true answer before <span class="tex" data-tex="e"></span>:</p>
+    <div class="eq">
+      <div class="tex" data-tex="e = \max\{\ell \in W : g(\ell) \ge t(\ell),\ g(\ell-1) < t(\ell-1)\}, \qquad b = \operatorname*{arg\,max}_{\ell \in W,\ \ell \le e} \big(|\Delta t(\ell)| + \Delta g(\ell)\big)\,[t(\ell-1) - g(\ell-1)]_+"></div>
+      <p>Here, <span class="tex" data-tex="W"></span> is the set of layers that the rule searches, and <span class="tex" data-tex="[x]_+ = \max(x, 0)"></span>.</p>
     </div>
-    <div class="panels" id="ex-panels"></div>
-    <div class="legend" style="margin-top:10px">
-      <span><i class="line" style="background:var(--c-noimg)"></i>same as the no-image answer</span>
-      <span><i class="line" style="background:var(--c-mem)"></i>true answer (on these original images, also the remembered one)</span>
-      <span><i style="background:var(--kr-fill);outline:1px dashed var(--c-mem)"></i>KR region</span>
-      <span><i style="background:var(--excluded);outline:1px solid var(--border)"></i>layers the rule does not search</span>
+    <aside class="note">The set <i>W</i> leaves out the first four layers and the last 20% of layers. The first layers mainly move image information to the text tokens, and the last layers change the curves little.</aside>
+    <p>The rule gives layers 9–20 for Qwen3-VL-8B, 9–19 for InternVL3.5-8B and 10–12 for Gemma-3-12B. It uses the curves over all images, so a single image can switch outside the region. On the peacock, InternVL3.5-8B switches at layer 20 and Gemma-3-12B at layer 17.</p>
+    <p>Counterfactual images show the same switch. We take the 303 counterfactual VLMBias images whose non-vision answer differs from the memorized answer. With image access through layer 8, Qwen3-VL-8B gives the memorized answer for 4.0% of these images. With access through layer 9, it gives the memorized answer for 28.7%.</p>
+  </section>
+
+  <section>
+    <h2 id="method" data-toc="PriorFlat">PriorFlat: training the KR region on text alone</h2>
+    <p>PriorFlat adds a rank-8 LoRA adapter (α = 16) to the attention and MLP projections of each KR layer. The vision encoder, the projector and all other language-model layers stay frozen. The training data has 160 text facts about the shape and material of everyday objects, and no images.</p>
+    <figure class="wide method">
+      <div class="layers-head"><span>Qwen3-VL-8B: 36 language-model layers</span><span>vision encoder and projector: frozen</span></div>
+      <div class="layers-fig" id="layers-fig" aria-hidden="true"></div>
+      <div class="layers-axis" id="layers-axis" aria-hidden="true"></div>
+      <div class="layers-head"><span>frozen</span><span class="lora">LoRA on layers 9–20, trained</span><span>frozen</span></div>
+      <div class="samples" id="samples"></div>
+      <figcaption><b>PriorFlat trains 12 of the 36 layers of Qwen3-VL-8B.</b> Each fact gives three text samples, shown here for one fact about a vase.</figcaption>
+    </figure>
+    <p>Each fact gives three samples:</p>
+    <ul>
+      <li><b>Prior-consistent:</b> the text states the usual value and asks for it. The target is that value.</li>
+      <li><b>Prior-conflict:</b> the text states a different value with a short reason. The target is the stated value.</li>
+      <li><b>Question-only:</b> the text asks the question and gives no evidence. The target is a uniform distribution over the candidate values.</li>
+    </ul>
+    <p>The prior-consistent and prior-conflict samples use the next-token cross-entropy on the answer. The question-only samples use a loss that flattens the model's prior over the candidate values <span class="tex" data-tex="V_a"></span> of an attribute type <span class="tex" data-tex="a"></span>, such as material:</p>
+    <div class="eq">
+      <div class="tex" data-tex="\mathcal{L}_{\text{flat}} = -\frac{1}{|V_a|}\sum_{v \in V_a} \log q_\theta(v), \qquad q_\theta(v) = \frac{\exp z_\theta(v)}{\sum_{u \in V_a} \exp z_\theta(u)}"></div>
+      <p>Here, <span class="tex" data-tex="z_\theta(v)"></span> is the model's log-probability for the value <span class="tex" data-tex="v"></span>. The loss is lowest when the model gives the same probability to every value in <span class="tex" data-tex="V_a"></span>.</p>
     </div>
-  </div>
+    <aside class="note">The loss sets only the relative preference among the candidate values. It does not move probability to or from the rest of the vocabulary.</aside>
+    <p>At test time, the image gives the evidence. We scale the adapter by a strength <i>s</i>: <i>s</i> = 1 for Qwen3-VL-8B and Gemma-3-12B, and <i>s</i> = 0.75 for InternVL3.5-8B.</p>
+    <figure>
+      <figcaption><b>Trained layers and adapter size.</b></figcaption>
+      <table>
+        <thead><tr><th>Model</th><th>Layers</th><th>KR region</th><th>Trained layers</th><th>LoRA parameters</th></tr></thead>
+        <tbody>
+          <tr><th>Qwen3-VL-8B</th><td>36</td><td>9–20</td><td>12 (33%)</td><td>7.3 M</td></tr>
+          <tr><th>InternVL3.5-8B</th><td>36</td><td>9–19</td><td>11 (31%)</td><td>6.7 M</td></tr>
+          <tr><th>Gemma-3-12B</th><td>48</td><td>10–12</td><td>3 (6%)</td><td>2.0 M</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </section>
 
-  <div class="wrap" style="padding:0;margin-top:22px">
-    <p>Each panel above counts the answers over the original images that a model gets wrong without the image
-      (Qwen3-VL-8B: 72, InternVL3.5-8B: 88, Gemma-3-12B: 155). Click a panel to select its model.</p>
-    <p>The <b>KR region</b> is the band where the answer moves from the no-image answer to the remembered answer.
-      It starts at the layer with the largest move toward the true answer. It ends where the blue curve reaches the
-      orange curve. The rule does not search the first 4 layers or the last 20% of layers.</p>
-    <p>The rule gives layers <b>9–20</b> for Qwen3-VL-8B, <b>9–19</b> for InternVL3.5-8B and <b>10–12</b> for
-      Gemma-3-12B. Edited images show the same switch. On 300 edited images, Qwen3-VL-8B gives the remembered answer
-      for 4% of the images with access through layer 8, and for 29% with access through layer 9. Select <i>Edited</i>
-      for a bird: the answer changes to the remembered count, and later layers keep it.</p>
-  </div>
-</section>
+  <section>
+    <h2 id="results">Results</h2>
+    <p>We test on five sets of questions about images that conflict with common knowledge: VLMBias (counting), ViLP-P (familiar facts), VCF color, VCF size and PhD-ccs (yes/no questions about counter-common-sense scenes). We compare PriorFlat with five existing methods: EnAR, VCD, M3ID, DeGF and ImageDPO. Accuracy is the share of correct answers on counterfactual images. The bias rate is the share of answers that give the memorized answer.</p>
+    <aside class="note">PhD-ccs reports accuracy only.</aside>
+    <div class="wide stats" id="stats"></div>
+    <figure class="wide">
+      <div class="legend" id="sc-legend"></div>
+      <div class="chart" id="scatter"></div>
+      <figcaption><b>PriorFlat raises accuracy and lowers the bias rate on all four test sets that have a bias rate.</b> Change from the base model, mean over the three VLMs. Each point is one method on one test set. Hover over a point for its values.</figcaption>
+    </figure>
+    <figure class="wide">
+      <div class="ctl-row">
+        <div><span class="ctl-label">Test set</span><div class="seg" id="db-set" role="group" aria-label="Test set"></div></div>
+        <div><span class="ctl-label">Measure</span><div class="seg" id="db-metric" role="group" aria-label="Measure"></div></div>
+      </div>
+      <div class="legend" id="db-legend"></div>
+      <div class="chart" id="dumbbell"></div>
+      <figcaption id="db-cap"></figcaption>
+    </figure>
+    <p><b>Transfer to new attribute types.</b> The training facts cover shape and material only. Color (VCF color), size (VCF size) and counting (VLMBias) do not occur in the training data. On these three test sets, the bias rate still falls for all three VLMs.</p>
+    <p><b>General benchmarks.</b> MMMU, RealWorldQA and InfoVQA have no conflict between the image and memory. On these benchmarks, PriorFlat changes the scores by −0.55% to +2.35%.</p>
+    <aside class="note">For the general benchmarks, all three models use <i>s</i> = 1.</aside>
+    <details class="wide table-box">
+      <summary>Full results (paper Table 3)</summary>
+      <div id="table3"></div>
+    </details>
+    <details class="wide table-box">
+      <summary>General benchmarks (paper Table 4)</summary>
+      <div id="table4"></div>
+    </details>
+  </section>
 
-<section class="wrap" id="method">
-  <div class="kicker">3 · Method</div>
-  <h2>PriorFlat: train the KR region on text</h2>
-  <div class="card method">
-    <div class="fig-labels"><span>Qwen3-VL-8B, 36 language-model layers</span><span class="muted">vision encoder: not used in training</span></div>
-    <div class="layers-fig" id="layers-fig" aria-hidden="true"></div>
-    <div class="layers-axis" id="layers-axis" aria-hidden="true"></div>
-    <div class="fig-labels"><span>❄ frozen</span><span style="color:var(--c-lora);font-weight:650">LoRA on layers 9–20, trained</span><span>❄ frozen</span></div>
-    <div class="samples" id="samples"></div>
-  </div>
-  <p style="margin-top:18px">PriorFlat adds a rank-8 LoRA adapter to each layer of the KR region. All other weights stay frozen.
-    The training data has 160 written facts about the <b>shape</b> and <b>material</b> of everyday objects. No fact names
-    an object from a test set. Each fact gives three text samples:</p>
-  <ul>
-    <li><b>Evidence agrees:</b> the text states the usual value. The target is that value.</li>
-    <li><b>Evidence conflicts:</b> the text states a different value and a reason. The target is the stated value.</li>
-    <li><b>No evidence:</b> only the question. The target is the same probability for every candidate value. This
-      flattens the remembered prior, so we call the method PriorFlat.</li>
-  </ul>
-  <p>At test time, the evidence comes from the image. We scale the adapter by a strength <i>s</i>: <i>s</i> = 1 for
-    Qwen3-VL-8B and Gemma-3-12B, and <i>s</i> = 0.75 for InternVL3.5-8B.</p>
-  <div class="tbl-scroll">
-    <table style="max-width:560px">
-      <thead><tr><th>Model</th><th>Layers</th><th>KR region</th><th>Trained layers</th><th>LoRA parameters</th></tr></thead>
-      <tbody>
-        <tr><td>Qwen3-VL-8B</td><td>36</td><td>9–20</td><td>12 (33%)</td><td>7.3 M</td></tr>
-        <tr><td>InternVL3.5-8B</td><td>36</td><td>9–19</td><td>11 (31%)</td><td>6.7 M</td></tr>
-        <tr><td>Gemma-3-12B</td><td>48</td><td>10–12</td><td>3 (6%)</td><td>2.0 M</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="wrap" id="results">
-  <div class="kicker">4 · Results</div>
-  <h2>Three VLMs follow the image more often</h2>
-  <p>We test on five sets of edited images that conflict with common knowledge: VLMBias (counting), ViLP-P (familiar
-    facts), VCF color, VCF size, and PhD-ccs (yes/no questions). We compare with five existing methods: EnAR, VCD,
-    M3ID, DeGF and ImageDPO. The <b>bias rate</b> is the share of answers that give the remembered answer.</p>
-  <div class="stats" id="stats"></div>
-
-  <div class="card chart-card">
-    <h3>Change from the base model, mean over three VLMs</h3>
-    <div class="legend" id="sc-legend"></div>
-    <div id="scatter"></div>
-    <p class="note">Each point is one method on one test set. Up and to the left is better. Hover over a point for its values.</p>
-  </div>
-
-  <div class="card chart-card">
-    <h3 id="db-title">Accuracy on edited images</h3>
-    <div class="controls" style="margin-bottom:6px">
-      <div><span class="ctl-label">Test set</span><div class="seg" id="db-set"></div></div>
-      <div><span class="ctl-label">Measure</span><div class="seg" id="db-metric"></div></div>
+  <section>
+    <h2 id="examples" data-toc="Examples">Before and after PriorFlat</h2>
+    <p>Each example shows a counterfactual image, the question and the answer of one model. Turn on PriorFlat to show the answer of the same model with the adapter. All answers are saved outputs of our runs with greedy decoding.</p>
+    <div class="wide gallery">
+      <div class="gallery-head">
+        <div class="seg" id="g-filter" role="group" aria-label="Test set"></div>
+        <label class="switch"><input type="checkbox" id="g-all" autocomplete="off"> PriorFlat on all examples</label>
+      </div>
+      <div class="grid-cards" id="gallery"></div>
     </div>
-    <div class="legend" id="db-legend"></div>
-    <div id="dumbbell"></div>
-    <p class="note" id="db-note"></p>
-  </div>
+  </section>
 
-  <p style="margin-top:18px"><b>Transfer to new attribute types.</b> PriorFlat trains on shape and material only.
-    Color (VCF color), size (VCF size) and counting (VLMBias) are not in the training data. The bias rate still
-    falls for all three models on these test sets.</p>
-  <p><b>General benchmarks.</b> On MMMU, RealWorldQA and InfoVQA, which have no conflict between image and memory,
-    PriorFlat changes the scores by −0.55 to +2.35 points.</p>
+  <section>
+    <h2 id="limitations">Limitations</h2>
+    <p>PriorFlat can change correct answers on prior-consistent images. Over the 12 pairs of model and test set that have prior-consistent images, accuracy on these images falls by 2.33% on average, with changes from −5.68% to +1.22%. The adapter weakens the memorized answer, but the new answer does not always come from the image. The examples below show the three types of error that we found. In each one, the base model gives the labeled answer and PriorFlat does not.</p>
+    <div class="wide grid-cards" id="fails"></div>
+  </section>
 
-  <details class="table">
-    <summary>Show the full results table (paper Table 3)</summary>
-    <div class="tbl-scroll" id="table3"></div>
-  </details>
-  <details class="table">
-    <summary>Show the general benchmarks (paper Table 4)</summary>
-    <div class="tbl-scroll" id="table4"></div>
-  </details>
-</section>
-
-<section class="wide" id="try">
-  <div class="wrap" style="padding:0">
-    <div class="kicker">5 · Interactive demo</div>
-    <h2>Before and after PriorFlat</h2>
-    <p>Each card shows an edited image from a test set, the question, and the answer of one model. Turn on PriorFlat to
-      see the answer of the same model with the adapter. All answers are saved outputs of our runs with greedy decoding.</p>
-  </div>
-  <div class="gallery-head">
-    <div class="seg" id="g-filter"></div>
-    <label class="switch"><input type="checkbox" id="g-all"> PriorFlat on all cards</label>
-  </div>
-  <div class="grid-cards" id="gallery"></div>
-
-  <div class="wrap" style="padding:0;margin-top:38px">
-    <h3>Where PriorFlat fails</h3>
-    <p>PriorFlat can also change correct answers on original images. Accuracy on original images falls by
-      2.33 points on average. The adapter can remove the familiar answer without making sure that the new answer
-      comes from the image.</p>
-  </div>
-  <div class="grid-cards" id="fails"></div>
-</section>
-
-<section class="wrap" id="cite">
-  <h2>Citation</h2>
-  <!-- TODO: replace with the final BibTeX entry -->
-  <pre class="bib">@article{anonymous2027priorflat,
-  title  = {Vision-Language Models Learn to Follow the Image from Text Alone},
-  author = {Anonymous},
-  note   = {Under review},
-  year   = {2027}
+  <section>
+    <h2 id="citation">Citation</h2>
+    <!-- EDIT: the BibTeX entry. The Copy button is added for you. -->
+    <pre class="bib">@misc{priorflat2026,
+  title  = {Mitigating Memorized Prior via Knowledge Retrieval Suppression in Vision-Language Models},
+  author = {Author, First and Author, Second and Author, Last},
+  year   = {2026}
 }</pre>
-</section>
+  </section>
+</main>
 
-<footer class="wrap">
-  Fonts: Inter (SIL Open Font License). Charts and demos use the saved results of the paper's runs.
+<!-- Contents rail: keep as is. It lists every h2 and h3 in <main>, on screens wider than 1400 px. -->
+<nav class="toc" aria-label="Contents"></nav>
+
+<footer>
+  <div><b>Aikyam Lab</b><small>ऐक्यम् — Oneness · University of Virginia</small></div>
+  <p>PriorFlat is a project of <a href="https://chirag-agarwall.github.io/">Aikyam Lab</a> at the University of Virginia.</p>
 </footer>
 
 <div class="tip" id="tip" role="status"></div>
-<script src="data/demo.js"></script>
-<script src="js/main.js"></script>
+<script src="assets/data/demo.js"></script>
+<script src="assets/js/priorflat.js"></script>
 </body>
 </html>

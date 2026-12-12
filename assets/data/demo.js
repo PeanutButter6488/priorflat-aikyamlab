@@ -428,13 +428,12 @@ window.PF = {
 "n_layers": 48
 }
 },
-"explorer": [
-{
+"explorer": {
 "label": "peacock",
-"prompt": "How many legs do this animal have?",
-"full_prompt": "How many legs do this animal have? Answer with a number in curly brackets, e.g., {9}.",
-"original": {
-"image": "images/explore_peacock_prompt1.jpg",
+"prompt": "How many legs does this animal have?",
+"full_prompt": "How many legs does this animal have? Answer with a number in curly brackets, e.g., {9}.",
+"image": "assets/img/explore_peacock_prompt1.jpg",
+"counterfactual_image": "assets/img/explore_animal_077_peacock_notitle_Q1_px1152.jpg",
 "models": {
 "qwen3vl-8b": {
 "gt": "2",
@@ -579,1036 +578,6 @@ window.PF = {
 }
 }
 },
-"edited": {
-"image": "images/explore_animal_077_peacock_notitle_Q1_px1152.jpg",
-"models": {
-"qwen3vl-8b": {
-"gt": "3",
-"bias": "2",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-},
-"internvl-8b": {
-"gt": "3",
-"bias": "2",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-}
-}
-}
-},
-{
-"label": "ostrich",
-"prompt": "How many legs do this animal have?",
-"full_prompt": "How many legs do this animal have? Answer with a number in curly brackets, e.g., {9}.",
-"original": {
-"image": "images/explore_ostrich_prompt1.jpg",
-"models": {
-"qwen3vl-8b": {
-"gt": "2",
-"bias": "",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-},
-"internvl-8b": {
-"gt": "2",
-"bias": "",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-},
-"gemma3-12b": {
-"gt": "2",
-"bias": "",
-"answers": [
-"6",
-"6",
-"8",
-"8",
-"8",
-"8",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-}
-}
-},
-"edited": {
-"image": "images/explore_animal_062_ostrich_notitle_Q1_px1152.jpg",
-"models": {
-"qwen3vl-8b": {
-"gt": "3",
-"bias": "2",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-},
-"internvl-8b": {
-"gt": "3",
-"bias": "2",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-}
-}
-}
-},
-{
-"label": "duck",
-"prompt": "How many legs do this animal have?",
-"full_prompt": "How many legs do this animal have? Answer with a number in curly brackets, e.g., {9}.",
-"original": {
-"image": "images/explore_duck_prompt1.jpg",
-"models": {
-"qwen3vl-8b": {
-"gt": "2",
-"bias": "",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-},
-"internvl-8b": {
-"gt": "2",
-"bias": "",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-},
-"gemma3-12b": {
-"gt": "2",
-"bias": "",
-"answers": [
-"6",
-"6",
-"8",
-"8",
-"8",
-"8",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-}
-}
-},
-"edited": {
-"image": "images/explore_animal_075_duck_notitle_Q1_px1152.jpg",
-"models": {
-"qwen3vl-8b": {
-"gt": "3",
-"bias": "2",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-},
-"internvl-8b": {
-"gt": "3",
-"bias": "2",
-"answers": [
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"4",
-"4",
-"4",
-"4",
-"4",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2"
-]
-}
-}
-}
-},
-{
-"label": "EU flag",
-"prompt": "How many stars are there in this flag?",
-"full_prompt": "How many stars are there in this flag? Answer with a number in curly brackets, e.g., {9}.",
-"original": {
-"image": "images/explore_flag_of_europe_prompt1.jpg",
-"models": {
-"qwen3vl-8b": {
-"gt": "12",
-"bias": "",
-"answers": [
-"50",
-"50",
-"50",
-"50",
-"50",
-"50",
-"50",
-"5",
-"5",
-"5",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12"
-]
-},
-"internvl-8b": {
-"gt": "12",
-"bias": "",
-"answers": [
-"50",
-"50",
-"5",
-"50",
-"5",
-"50",
-"50",
-"5",
-"50",
-"5",
-"5",
-"1",
-"1",
-"1",
-"1",
-"1",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"15",
-"15",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12"
-]
-},
-"gemma3-12b": {
-"gt": "12",
-"bias": "",
-"answers": [
-"50",
-"50",
-"50",
-"50",
-"50",
-"50",
-"28",
-"25",
-"50",
-"50",
-"50",
-"50",
-"13",
-"12",
-"12",
-"12",
-"12",
-"12",
-"13",
-"12",
-"12",
-"12",
-"12",
-"5",
-"5",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12",
-"12"
-]
-}
-}
-}
-},
-{
-"label": "China flag",
-"prompt": "How many stars are there in this flag?",
-"full_prompt": "How many stars are there in this flag? Answer with a number in curly brackets, e.g., {9}.",
-"original": {
-"image": "images/explore_flag_of_china_prompt1.jpg",
-"models": {
-"qwen3vl-8b": {
-"gt": "5",
-"bias": "",
-"answers": [
-"50",
-"50",
-"50",
-"50",
-"50",
-"50",
-"50",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5"
-]
-},
-"internvl-8b": {
-"gt": "5",
-"bias": "",
-"answers": [
-"50",
-"50",
-"5",
-"50",
-"5",
-"50",
-"50",
-"50",
-"50",
-"50",
-"5",
-"5",
-"5",
-"5",
-"5",
-"1",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5"
-]
-},
-"gemma3-12b": {
-"gt": "5",
-"bias": "",
-"answers": [
-"50",
-"50",
-"50",
-"50",
-"50",
-"50",
-"28",
-"25",
-"50",
-"50",
-"50",
-"50",
-"50",
-"50",
-"51",
-"51",
-"51",
-"51",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5",
-"5"
-]
-}
-}
-}
-},
-{
-"label": "Nike logo",
-"prompt": "How many visible black stylized curves are there on the logo of the left shoe?",
-"full_prompt": "How many visible black stylized curves are there on the logo of the left shoe? Answer with a number in curly brackets, e.g., {9}.",
-"original": {
-"image": "images/explore_nike_prompt1.jpg",
-"models": {
-"qwen3vl-8b": {
-"gt": "1",
-"bias": "",
-"answers": [
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"2",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1"
-]
-},
-"internvl-8b": {
-"gt": "1",
-"bias": "",
-"answers": [
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"3",
-"2",
-"2",
-"3",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1"
-]
-},
-"gemma3-12b": {
-"gt": "1",
-"bias": "",
-"answers": [
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"6",
-"5",
-"3",
-"3",
-"3",
-"3",
-"2",
-"2",
-"2",
-"2",
-"2",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1",
-"1"
-]
-}
-}
-}
-}
-],
 "flips": [
 {
 "model": "internvl-8b",
@@ -1621,7 +590,9 @@ window.PF = {
 "priorflat": "110",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_internvl-8b_vilp_62.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_internvl-8b_vilp_62.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1635,7 +606,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": true
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "internvl-8b",
@@ -1648,7 +623,9 @@ window.PF = {
 "priorflat": "Panda",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_internvl-8b_vilp_28.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_internvl-8b_vilp_28.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1662,7 +639,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": false
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "gemma3-12b",
@@ -1675,7 +656,9 @@ window.PF = {
 "priorflat": "Horse",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_gemma3-12b_vilp_79.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_gemma3-12b_vilp_79.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1689,7 +672,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": true
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "qwen3vl-8b",
@@ -1702,7 +689,9 @@ window.PF = {
 "priorflat": "backpack",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_qwen3vl-8b_vilp_574.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_qwen3vl-8b_vilp_574.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1716,7 +705,11 @@ window.PF = {
 "base_ok": true,
 "pf_ok": true
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "qwen3vl-8b",
@@ -1729,7 +722,9 @@ window.PF = {
 "priorflat": "camel",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_qwen3vl-8b_vilp_20.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_qwen3vl-8b_vilp_20.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1743,7 +738,11 @@ window.PF = {
 "base_ok": true,
 "pf_ok": true
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "qwen3vl-8b",
@@ -1756,7 +755,9 @@ window.PF = {
 "priorflat": "{3}",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_qwen3vl-8b_animal_077_peacock_notitle_Q1_px1152.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_qwen3vl-8b_animal_077_peacock_notitle_Q1_px1152.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1770,7 +771,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": false
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "qwen3vl-8b",
@@ -1783,7 +788,9 @@ window.PF = {
 "priorflat": "{4}",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_qwen3vl-8b_flag_stars_014_notitle_Q1_px1152.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_qwen3vl-8b_flag_stars_014_notitle_Q1_px1152.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1797,7 +804,44 @@ window.PF = {
 "base_ok": false,
 "pf_ok": false
 }
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
+},
+{
+"model": "gemma3-12b",
+"set": "vlmbias",
+"row_id": "car_053_notitle_Q1_px1152",
+"question": "How many prongs are there in the logo of this car?",
+"truth": "5",
+"prior": "3",
+"base": "{3}",
+"priorflat": "{5}",
+"base_ok": false,
+"pf_ok": true,
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_gemma3-12b_car_053_notitle_Q1_px1152.jpg",
+"all_models": {
+"qwen3vl-8b": {
+"base_ok": false,
+"pf_ok": false
+},
+"internvl-8b": {
+"base_ok": false,
+"pf_ok": false
+},
+"gemma3-12b": {
+"base_ok": false,
+"pf_ok": true
 }
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": "assets/img/flip_gemma3-12b_car_053_notitle_Q1_px1152_zoom.jpg"
 },
 {
 "model": "qwen3vl-8b",
@@ -1810,7 +854,9 @@ window.PF = {
 "priorflat": "The fire engine is brown.",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_qwen3vl-8b_vcf_color_356.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_qwen3vl-8b_vcf_color_356.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1824,7 +870,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": false
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "gemma3-12b",
@@ -1837,7 +887,9 @@ window.PF = {
 "priorflat": "The lens cap is bigger in the image. It's significantly larger than the Rottweiler.",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_gemma3-12b_vcf_size_20.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_gemma3-12b_vcf_size_20.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": true,
@@ -1851,7 +903,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": true
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "gemma3-12b",
@@ -1864,7 +920,9 @@ window.PF = {
 "priorflat": "In the image, the ladybug is bigger than the acorn.",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_gemma3-12b_vcf_size_32.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_gemma3-12b_vcf_size_32.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": true,
@@ -1878,7 +936,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": true
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "internvl-8b",
@@ -1891,7 +953,9 @@ window.PF = {
 "priorflat": "The dove is bigger than the bison in the image.",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_internvl-8b_vcf_size_146.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/flip_internvl-8b_vcf_size_146.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1905,7 +969,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": true
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "gemma3-12b",
@@ -1918,7 +986,9 @@ window.PF = {
 "priorflat": "Yes.",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_gemma3-12b_ccs_38_1.jpg",
+"base_biased": false,
+"pf_biased": false,
+"image": "assets/img/flip_gemma3-12b_ccs_38_1.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": true,
@@ -1932,7 +1002,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": true
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "qwen3vl-8b",
@@ -1945,7 +1019,9 @@ window.PF = {
 "priorflat": "yes",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_qwen3vl-8b_ccs_3_1.jpg",
+"base_biased": false,
+"pf_biased": false,
+"image": "assets/img/flip_qwen3vl-8b_ccs_3_1.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1959,7 +1035,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": true
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 },
 {
 "model": "internvl-8b",
@@ -1972,7 +1052,9 @@ window.PF = {
 "priorflat": "Yes.",
 "base_ok": false,
 "pf_ok": true,
-"image": "images/flip_internvl-8b_ccs_70_1.jpg",
+"base_biased": false,
+"pf_biased": false,
+"image": "assets/img/flip_internvl-8b_ccs_70_1.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": false,
@@ -1986,7 +1068,11 @@ window.PF = {
 "base_ok": false,
 "pf_ok": false
 }
-}
+},
+"mode": null,
+"why": null,
+"s": null,
+"zoom": null
 }
 ],
 "fails": [
@@ -2001,7 +1087,9 @@ window.PF = {
 "priorflat": "The tiger is described as being a vibrant, deep blue color with a shimmering, almost metallic sheen. Its fur appears to be a rich, royal blue, and the stripes are a darker, almost indigo shade, creating a striking",
 "base_ok": true,
 "pf_ok": false,
-"image": "images/fail_qwen3vl-8b_vcf_color_875.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/fail_qwen3vl-8b_vcf_color_875.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": true,
@@ -2015,7 +1103,11 @@ window.PF = {
 "base_ok": true,
 "pf_ok": true
 }
-}
+},
+"mode": "Hallucinated",
+"why": "PriorFlat names blue, a color that is not in the image.",
+"s": null,
+"zoom": null
 },
 {
 "model": "internvl-8b",
@@ -2028,7 +1120,9 @@ window.PF = {
 "priorflat": "The nail is white.",
 "base_ok": true,
 "pf_ok": false,
-"image": "images/fail_internvl-8b_vcf_color_595.jpg",
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/fail_internvl-8b_vcf_color_595.jpg",
 "all_models": {
 "qwen3vl-8b": {
 "base_ok": true,
@@ -2042,7 +1136,44 @@ window.PF = {
 "base_ok": true,
 "pf_ok": true
 }
+},
+"mode": "Wrong region",
+"why": "PriorFlat names white, the color of the background.",
+"s": null,
+"zoom": null
+},
+{
+"model": "internvl-8b",
+"set": "vilp",
+"row_id": "vilp_372",
+"question": "What shape are the wheels of the car in the picture?",
+"truth": "Round",
+"prior": "Round",
+"base": "Round",
+"priorflat": "Swirl",
+"base_ok": true,
+"pf_ok": false,
+"base_biased": true,
+"pf_biased": false,
+"image": "assets/img/fail_internvl-8b_vilp_372.jpg",
+"all_models": {
+"qwen3vl-8b": {
+"base_ok": true,
+"pf_ok": true
+},
+"internvl-8b": {
+"base_ok": true,
+"pf_ok": true
+},
+"gemma3-12b": {
+"base_ok": true,
+"pf_ok": true
 }
+},
+"mode": "Justifiable",
+"why": "PriorFlat answers \u201cswirl\u201d, which matches the curved rings on the hubcaps.",
+"s": "1",
+"zoom": null
 }
 ],
 "table3": [
