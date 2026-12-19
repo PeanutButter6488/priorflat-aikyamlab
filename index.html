@@ -37,7 +37,7 @@
 <main>
   <section class="hero">
     <h1>Mitigating Memorized Prior via Knowledge Retrieval Suppression in Vision-Language Models</h1>
-    <p class="deck">Vision-language models (VLMs) often give a memorized answer that the image contradicts. We locate the layers where this answer enters the model, which we call the knowledge retrieval (KR) region. We then train only these layers, on 160 text facts and no images. The trained adapter, PriorFlat, raises accuracy on counterfactual images for all 15 pairs of three VLMs and five test sets, by up to 26.96%.</p>
+    <p class="deck">Vision-language models (VLMs) often give a memorized answer that the image contradicts. We locate the layers where this answer enters the model, which we call the knowledge retrieval (KR) region. We then train LoRA adapters on only these layers using 160 synthetic text-only facts with no image. The trained, extremely light-weight adapter, PriorFlat, raises accuracy on counterfactual images for all 15 pairs of three VLMs and five test sets, by up to 26.96%.</p>
     <!-- EDIT: the author names, as in the arXiv PDF. The superscripts are the affiliation numbers of the next line.
          To link a name, put the <a href="..."> tag inside its span. -->
     <p class="byline"><span class="au">Ding Zhang<sup>1*</sup></span> · <span class="au">Khai-Nguyen Nguyen<sup>1*</sup></span> · <span class="au">Yuyang Cheng<sup>1</sup></span> · <span class="au">Deepak Kumar Pokkalla<sup>2</sup></span> · <span class="au">Rizal Fathony<sup>2</sup></span> · <span class="au">Anh Totti Nguyen<sup>3</sup></span> · <span class="au">Wenqing Zheng<sup>2</sup></span> · <span class="au">Bayan Bruss<sup>2</sup></span> · <span class="au">Chirag Agarwal<sup>1</sup></span></p>
@@ -48,7 +48,7 @@
 
   <section>
     <h2 id="introduction">Introduction</h2>
-    <p>We show Qwen3-VL-8B two photos of a peacock and ask how many legs the animal has. The prior-consistent photo shows two legs, and the model answers {2}. The counterfactual photo is edited to show three legs, and the model again answers {2}.</p>
+    <p>We show Qwen3-VL-8B two photos of a peacock and ask how many legs the animal has. The prior-consistent photo (left) shows two legs, and the model answers {2}. The counterfactual photo (right) is edited to show three legs, and the model again answers {2}.</p>
     <figure class="wide">
       <div class="cols pair">
         <figure>
@@ -60,20 +60,20 @@
           <figcaption><b>Counterfactual image:</b> three legs. Qwen3-VL-8B answers <span class="ans-chip bad">{2} ✗</span></figcaption>
         </figure>
       </div>
-      <figcaption><b>The model gives the memorized count on both images.</b> Question: “How many legs does this animal have?”</figcaption>
+      <figcaption><b>The model gives the memorized answer on both images.</b> Question prompt: “How many legs does this animal have? Answer in {}.”</figcaption>
     </figure>
     <p>The second answer comes from the model's memorized prior, that a peacock has two legs, and not from the image. Existing methods mostly act on the visual side: they change the visual input or move attention toward the image tokens. On our five test sets and three VLMs, five such methods change accuracy by at most 2.23%.</p>
     <p>We look inside the language model instead and ask two questions. Where does the memorized answer enter the model? Does training only those layers make the model follow the image? Our key findings are:</p>
     <ol class="findings">
-      <li>The memorized answer enters in a band of middle layers, the <a href="#kr">KR region</a>: layers 9–20 of Qwen3-VL-8B, 9–19 of InternVL3.5-8B and 10–12 of Gemma-3-12B.</li>
+      <li>The memorized answer enters in a band of middle layers, the <a href="#kr">KR region</a>: layers 9-20 of Qwen3-VL-8B, 9-19 of InternVL3.5-8B and 10-12 of Gemma-3-12B.</li>
       <li>A LoRA adapter on the KR region, trained on 160 text facts, raises accuracy on counterfactual images in 15 of 15 pairs of model and test set. It lowers the bias rate in 12 of 12 pairs (<a href="#results">Results</a>).</li>
       <li>The facts cover only shape and material. The bias rate also falls on color, size and counting questions for all three VLMs.</li>
-      <li>On MMMU, RealWorldQA and InfoVQA, PriorFlat changes the scores by −0.55% to +2.35%. On prior-consistent images, it lowers accuracy by 2.33% on average (<a href="#limitations">Limitations</a>).</li>
+      <li>On MMMU, RealWorldQA and InfoVQA, PriorFlat changes the scores by -0.55% to +2.35%. On prior-consistent images, it lowers accuracy by 2.33% on average (<a href="#limitations">Limitations</a>).</li>
     </ol>
   </section>
 
   <section>
-    <h2 id="kr" data-toc="KR region">Finding the knowledge retrieval region</h2>
+    <h2 id="kr" data-toc="Knowledge Retrieval Region">Finding the knowledge retrieval region</h2>
     <p>We use layer-wise attention knockout to control how many language-model layers can read the image. For a cut at layer ℓ, layers 0 to ℓ run normally. In every later layer, we block the attention from the text tokens to the image tokens. At ℓ = −1, no layer reads the image, and the model gives the <i>non-vision answer</i>, the answer from the text prompt alone.</p>
     <aside class="note">The block applies to all attention heads. Text-to-text attention stays on, so image information that reaches the text tokens before the cut can still change the answer.</aside>
     <p>The demo shows the answer for each cut on the prior-consistent peacock image. Move the pointer over the layer strip, or use the slider or the arrow keys. Select a model with the tabs, or click its curve below the strip.</p>
@@ -109,7 +109,7 @@
       <p>Here, <span class="tex" data-tex="W"></span> is the set of layers that the rule searches, and <span class="tex" data-tex="[x]_+ = \max(x, 0)"></span>.</p>
     </div>
     <aside class="note">The set <i>W</i> leaves out the first four layers and the last 20% of layers. The first layers mainly move image information to the text tokens, and the last layers change the curves little.</aside>
-    <p>The rule gives layers 9–20 for Qwen3-VL-8B, 9–19 for InternVL3.5-8B and 10–12 for Gemma-3-12B. It uses the curves over all images, so a single image can switch outside the region. On the peacock, InternVL3.5-8B switches at layer 20 and Gemma-3-12B at layer 17.</p>
+    <p>The rule gives layers 9-20 for Qwen3-VL-8B, 9-19 for InternVL3.5-8B and 10-12 for Gemma-3-12B. It uses the curves over all images, so a single image can switch outside the region. On the peacock, InternVL3.5-8B switches at layer 20 and Gemma-3-12B at layer 17.</p>
     <p>Counterfactual images show the same switch. We take the 303 counterfactual VLMBias images whose non-vision answer differs from the memorized answer. With image access through layer 8, Qwen3-VL-8B gives the memorized answer for 4.0% of these images. With access through layer 9, it gives the memorized answer for 28.7%.</p>
   </section>
 
@@ -120,7 +120,7 @@
       <div class="layers-head"><span>Qwen3-VL-8B: 36 language-model layers</span><span>vision encoder and projector: frozen</span></div>
       <div class="layers-fig" id="layers-fig" aria-hidden="true"></div>
       <div class="layers-axis" id="layers-axis" aria-hidden="true"></div>
-      <div class="layers-head"><span>frozen</span><span class="lora">LoRA on layers 9–20, trained</span><span>frozen</span></div>
+      <div class="layers-head"><span>frozen</span><span class="lora">LoRA on layers 9-20, trained</span><span>frozen</span></div>
       <div class="samples" id="samples"></div>
       <figcaption><b>PriorFlat trains 12 of the 36 layers of Qwen3-VL-8B.</b> Each fact gives three text samples, shown here for one fact about a vase.</figcaption>
     </figure>
@@ -142,9 +142,9 @@
       <table>
         <thead><tr><th>Model</th><th>Layers</th><th>KR region</th><th>Trained layers</th><th>LoRA parameters</th></tr></thead>
         <tbody>
-          <tr><th>Qwen3-VL-8B</th><td>36</td><td>9–20</td><td>12 (33%)</td><td>7.3 M</td></tr>
-          <tr><th>InternVL3.5-8B</th><td>36</td><td>9–19</td><td>11 (31%)</td><td>6.7 M</td></tr>
-          <tr><th>Gemma-3-12B</th><td>48</td><td>10–12</td><td>3 (6%)</td><td>2.0 M</td></tr>
+          <tr><th>Qwen3-VL-8B</th><td>36</td><td>9-20</td><td>12 (33%)</td><td>7.3 M</td></tr>
+          <tr><th>InternVL3.5-8B</th><td>36</td><td>9-19</td><td>11 (31%)</td><td>6.7 M</td></tr>
+          <tr><th>Gemma-3-12B</th><td>48</td><td>10-12</td><td>3 (6%)</td><td>2.0 M</td></tr>
         </tbody>
       </table>
     </figure>
